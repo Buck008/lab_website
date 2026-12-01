@@ -1,90 +1,55 @@
 import Link from "next/link"
-import { Markdown } from "@/components/markdown"
+import { ArrowRight } from "lucide-react"
 import type { NewsContent, SectionContent } from "@/lib/content"
-import { ExternalLink, MapPin, Mic } from "lucide-react"
 
-type NewsSectionProps = {
-  content: SectionContent<NewsContent>
+type NewsItems = NewsContent["items"]
+
+export function sortNewsByDate(items: NewsItems) {
+  return [...items].sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
 }
 
-export function NewsSection({ content }: NewsSectionProps) {
-  const { data, html } = content
-  const sortedItems = [...data.items].sort(
-    (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime(),
-  )
-
+export function NewsList({ items, showCategory = false }: { items: NewsItems; showCategory?: boolean }) {
   return (
-    <section id="news" className="py-24 bg-secondary/20">
-      <div className="mx-auto max-w-6xl px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-wide text-primary-text">
-            {data.eyebrow}
-          </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance">
-            {data.title}
-          </h1>
-          <Markdown
-            html={html}
-            className="mt-4 text-lg text-muted-foreground text-pretty"
-          />
-        </div>
-
-        <ul className="mt-12 divide-y divide-border rounded-2xl border border-border bg-card/60">
-          {sortedItems.map((item) => (
-            <li key={`${item.title}-${item.date}`} className="px-6 py-6 sm:px-8">
-              <div className="flex flex-wrap items-center gap-3 text-xs uppercase tracking-wide text-muted-foreground">
-                <time className="font-semibold text-foreground/80">{item.date}</time>
-                <span className="inline-flex items-center rounded-full bg-primary/10 px-2 py-1 text-[11px] font-semibold text-primary-text">
+    <ul className="divide-y divide-border border-y border-border">
+      {items.map((item) => (
+        <li key={item.slug}>
+          <Link
+            href={`/news/${item.slug}`}
+            className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 py-3 sm:grid-cols-[6.4rem_minmax(0,1fr)_auto]"
+          >
+            <time
+              dateTime={new Date(`${item.date} UTC`).toISOString().slice(0, 10)}
+              className="col-start-1 row-start-1 text-xs text-muted-foreground tabular-nums"
+            >
+              {item.date}
+            </time>
+            <span className="col-start-1 row-start-2 sm:col-start-2 sm:row-start-1">
+              <span className="text-sm font-semibold leading-snug text-foreground group-hover:text-primary-text group-hover:underline underline-offset-4">
+                {item.title}
+              </span>
+              {showCategory && (
+                <span className="ml-2 inline-block text-xs text-muted-foreground">
                   {item.category}
                 </span>
-              </div>
-              <h2 className="mt-3 text-xl font-semibold text-foreground sm:text-2xl">
-                <Link
-                  href={`/news/${item.slug}`}
-                  className="transition-colors hover:text-primary-text"
-                >
-                  {item.title}
-                </Link>
-              </h2>
-              <p className="mt-3 text-base text-muted-foreground leading-relaxed">
-                {item.summary}
-              </p>
-              <div className="mt-4 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-                {item.location && (
-                  <span className="inline-flex items-center gap-2">
-                    <MapPin className="h-4 w-4" />
-                    {item.location}
-                  </span>
-                )}
-                {item.speaker && (
-                  <span className="inline-flex items-center gap-2">
-                    <Mic className="h-4 w-4" />
-                    {item.speaker}
-                  </span>
-                )}
-                {item.link && (
-                  <a
-                    className="inline-flex items-center gap-2 font-semibold text-primary-text hover:text-primary-text-hover"
-                    href={item.link.href}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {item.link.label}
-                    <ExternalLink className="h-4 w-4" />
-                  </a>
-                )}
-                <Link
-                  href={`/news/${item.slug}`}
-                  className="inline-flex items-center gap-2 font-semibold text-primary-text hover:text-primary-text-hover"
-                >
-                  {item.body ? "Read full story" : "View announcement"}
-                  <ExternalLink className="h-4 w-4" />
-                </Link>
-              </div>
-            </li>
-          ))}
-        </ul>
-      </div>
+              )}
+            </span>
+            <ArrowRight aria-hidden="true" className="col-start-2 row-span-2 row-start-1 size-4 text-primary-text sm:col-start-3 sm:row-span-1" />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+export function NewsSection({ content }: { content: SectionContent<NewsContent> }) {
+  const { data } = content
+
+  return (
+    <section id="news" className="mx-auto max-w-6xl px-6 pt-10 pb-16 sm:pt-14 lg:px-8" aria-labelledby="news-page-title">
+      <h1 id="news-page-title" className="mb-8 text-4xl font-bold tracking-tight text-foreground sm:text-5xl">
+        {data.title}
+      </h1>
+      <NewsList items={sortNewsByDate(data.items)} showCategory />
     </section>
   )
 }
