@@ -3,6 +3,15 @@ title: "Updates from the Lab"
 description: >-
   Research, awards, talks, and updates from the ReaLLMASIC Lab.
 items:
+  - slug: "cryosieve-accepted-at-isscc-2027"
+    title: "CryoSieve accepted at ISSCC 2027"
+    date: "Dec 1, 2026"
+    category: "Publication"
+    summary: >-
+      Congratulations to Guanchen Tao and the Michigan–Brown team on CryoSieve’s acceptance to ISSCC 2027! CryoSieve processes quantum error-correction syndromes at cryogenic temperatures and reduces the energy needed to transmit data to room temperature by up to 17×.
+    link:
+      label: "ISSCC 2027 advance program, paper 38.2"
+      href: "https://submissions.mirasmart.com/ISSCC2027/PDF/ISSCC2027AdvanceProgram.pdf#page=82"
   - slug: "anhang-li-body-area-transceiver-accepted-at-tbiocas"
     title: "Anhang Li’s body-area transceiver paper accepted at IEEE TBioCAS"
     date: "Nov 18, 2026"
