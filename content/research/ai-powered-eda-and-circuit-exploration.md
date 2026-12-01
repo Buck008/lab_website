@@ -1,4 +1,5 @@
-## glayout: Analog Layout Automation Framework [[1]](#ref-1)
+<a id="glayout"></a>
+## gLayout: Analog Layout Automation Framework [[1]](#ref-1)
 
 <img
   src="/images/research/ai4circuit/glayout.png"

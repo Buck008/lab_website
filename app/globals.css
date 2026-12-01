@@ -152,6 +152,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   outline-offset: 3px;
 }
 #main-content { scroll-margin-top: 6rem; }
+.markdown-content a[id] { scroll-margin-top: 6rem; }
 .figure-original-link { display: block; width: fit-content; margin: 0.5rem auto 0; font-size: 0.875rem; }
 @media (max-width: 640px) {
   .markdown-content img[data-original-src^="/images/research/"] {

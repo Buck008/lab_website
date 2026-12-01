@@ -18,7 +18,7 @@ export default async function ResearchPage() {
     <div className="min-h-screen bg-background">
       <Header content={content.header.data} />
       <main id="main-content" tabIndex={-1}>
-        <ResearchSection content={content.research} pageTitle />
+        <ResearchSection content={content.research} />
         <TapeoutsSection />
       </main>
       <Footer content={content.footer.data} />

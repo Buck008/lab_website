@@ -8,8 +8,6 @@ export type HeroContent = {
   titleHighlight: string
   titleLineOne: string
   titleLineTwo: string
-  primaryButton: string
-  secondaryButton: string
   description: string
 }
 
@@ -24,6 +22,7 @@ export type ResearchContent = {
   eyebrow: string
   title: string
   description: string
+  projects: { title: string; description: string; href: string }[]
   areas: {
     icon: string
     title: string
