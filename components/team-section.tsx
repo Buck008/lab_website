@@ -247,18 +247,22 @@ export function TeamSection({ content }: TeamSectionProps) {
           <section aria-labelledby="lab-gallery-title">
             <GroupHeading id="lab-gallery-title" title={data.gallery?.title ?? "Life in the lab"} />
             <ul className="grid auto-rows-[11rem] grid-cols-2 gap-4 sm:auto-rows-[14rem] lg:grid-cols-4">
-              {gallery.map((photo, index) => (
-                <li key={photo.image} className={cn(index === 0 && "col-span-2 row-span-2")}>
-                  <a href={photo.image} target="_blank" rel="noreferrer" className="group block h-full overflow-hidden rounded-2xl">
-                    <img
-                      {...responsiveImage(photo.image, index === 0 ? "(max-width: 1024px) 100vw, 640px" : "(max-width: 1024px) 50vw, 320px")}
-                      alt={photo.alt}
-                      className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
-                    />
-                    <span className="sr-only">Open larger photo (new tab)</span>
-                  </a>
-                </li>
-              ))}
+              {gallery.map((photo, index) => {
+                // With an odd number of small tiles, the last one spans two columns so the grid has no gap.
+                const wide = index === 0 || (index === gallery.length - 1 && gallery.length % 2 === 0)
+                return (
+                  <li key={photo.image} className={cn(index === 0 && "col-span-2 row-span-2", index > 0 && wide && "col-span-2")}>
+                    <a href={photo.image} target="_blank" rel="noreferrer" className="group block h-full overflow-hidden rounded-2xl">
+                      <img
+                        {...responsiveImage(photo.image, wide ? "(max-width: 1024px) 100vw, 640px" : "(max-width: 1024px) 50vw, 320px")}
+                        alt={photo.alt}
+                        className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
+                      />
+                      <span className="sr-only">Open larger photo (new tab)</span>
+                    </a>
+                  </li>
+                )
+              })}
             </ul>
           </section>
         ) : null}

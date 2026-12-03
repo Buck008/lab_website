@@ -21,11 +21,7 @@ export function BrandMark({
         {...responsiveImage("/images/lab_crest.png", size === "lg" ? "56px" : "40px", 96)}
         loading="eager"
         alt=""
-        className={cn(
-          "shrink-0 rounded-lg object-cover ring-1",
-          size === "lg" ? "size-14" : "size-10",
-          tone === "ink" ? "ring-white/15" : "ring-black/5",
-        )}
+        className={cn("shrink-0 object-contain", size === "lg" ? "size-14" : "size-10")}
       />
       <span className="flex flex-col leading-none">
         <span
