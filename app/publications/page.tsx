@@ -19,7 +19,7 @@ export default async function PublicationsPage() {
       <main id="main-content" tabIndex={-1}>
         <PublicationsSection content={content.publications} />
       </main>
-      <Footer content={content.footer.data} />
+      <Footer content={content.footer.data} links={content.header.data.links} contact={content.contact.data} />
     </div>
   )
 }

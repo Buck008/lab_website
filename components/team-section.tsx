@@ -1,18 +1,15 @@
-"use client"
-
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
-import { Button } from "@/components/ui/button"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Markdown } from "@/components/markdown"
 import type { SectionContent, TeamContent } from "@/lib/content"
-import { Linkedin, Mail, Minus, Plus } from "lucide-react"
+import { ChevronDown, ExternalLink, Linkedin, Mail } from "lucide-react"
 import Link from "next/link"
 import { responsiveImage } from "@/lib/responsive-images"
-import { useState } from "react"
+import { cn } from "@/lib/utils"
 
 type TeamSectionProps = {
   content: SectionContent<TeamContent>
 }
+
+type Member = TeamContent["groups"][number]["members"][number]
 
 function normalizeEmailLink(email?: string) {
   if (!email || email === "#") {
@@ -28,246 +25,241 @@ function normalizeExternalLink(href?: string) {
   return href && href !== "#" ? href : null
 }
 
+function Portrait({ name, image, initials, className }: { name: string; image?: string; initials: string; className?: string }) {
+  return image ? (
+    <img
+      {...responsiveImage(image, "160px", 192)}
+      alt={name}
+      className={cn("shrink-0 rounded-full bg-secondary object-cover", className)}
+    />
+  ) : (
+    <span aria-hidden="true" className={cn("flex shrink-0 items-center justify-center rounded-full bg-primary/15 font-serif text-2xl font-semibold text-primary-text", className)}>
+      {initials}
+    </span>
+  )
+}
+
+function ContactLinks({ name, email, linkedin, moreInfo, align = "center" }: { name: string; email?: string; linkedin?: string; moreInfo?: string; align?: "center" | "start" }) {
+  const emailHref = normalizeEmailLink(email)
+  const linkedInHref = normalizeExternalLink(linkedin)
+  const moreInfoHref = normalizeExternalLink(moreInfo)
+  if (!emailHref && !linkedInHref && !moreInfoHref) return null
+  const button = "flex size-9 items-center justify-center rounded-full border border-border text-muted-foreground transition hover:border-primary hover:text-primary-text"
+  return (
+    <div className={cn("flex flex-wrap items-center gap-2", align === "center" ? "justify-center" : "justify-start")}>
+      {emailHref ? (
+        <Link href={emailHref} className={button}>
+          <Mail className="size-4" />
+          <span className="sr-only">Email {name}</span>
+        </Link>
+      ) : null}
+      {linkedInHref ? (
+        <Link href={linkedInHref} target="_blank" rel="noreferrer" className={button}>
+          <Linkedin className="size-4" />
+          <span className="sr-only">{name} on LinkedIn</span>
+        </Link>
+      ) : null}
+      {moreInfoHref ? (
+        <Link
+          href={moreInfoHref}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex h-9 items-center gap-1.5 rounded-full border border-border px-3.5 text-sm font-medium text-foreground transition hover:border-primary hover:text-primary-text"
+        >
+          More Info
+          <ExternalLink aria-hidden="true" className="size-3.5" />
+        </Link>
+      ) : null}
+    </div>
+  )
+}
+
+/** Horizontal card used for the PI (own row) and the postdocs (next row). */
+function FeatureCard({ label, name, role, specialty, image, initials, email, linkedin, moreInfo }: {
+  label: string
+  name: string
+  role: string
+  specialty?: string
+  image?: string
+  initials: string
+  email?: string
+  linkedin?: string
+  moreInfo?: string
+}) {
+  return (
+    <div className="flex h-full flex-col">
+      <h2 className="eyebrow mb-3">{label}</h2>
+      <div className="flex flex-1 flex-col gap-5 rounded-2xl border border-border bg-card p-6 shadow-sm sm:flex-row sm:items-center">
+        <Portrait name={name} image={image} initials={initials} className="size-28 ring-4 ring-primary/20 sm:size-32" />
+        <div className="min-w-0">
+          <p className="font-serif text-2xl font-semibold text-foreground">{name}</p>
+          <p className="mt-0.5 font-medium text-primary-text">{role}</p>
+          {specialty ? <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{specialty}</p> : null}
+          <div className="mt-4">
+            <ContactLinks name={name} email={email} linkedin={linkedin} moreInfo={moreInfo} align="start" />
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function MemberCard({ member }: { member: Member }) {
+  return (
+    <li className="group flex flex-col items-center rounded-2xl border border-border bg-card p-6 text-center transition duration-300 hover:-translate-y-1 hover:border-primary/40 hover:shadow-lg hover:shadow-black/5">
+      <Portrait
+        name={member.name}
+        image={member.image || undefined}
+        initials={member.initials}
+        className="size-28 ring-4 ring-transparent transition group-hover:ring-primary/25"
+      />
+      <p className="mt-4 text-lg font-semibold text-foreground">{member.name}</p>
+      <p className="mt-0.5 text-sm font-medium text-primary-text">{member.role}</p>
+      {member.started ? (
+        <p className="mt-0.5 text-xs text-muted-foreground">Started {member.started}</p>
+      ) : null}
+      {member.specialty ? (
+        <p className="mt-3 text-sm leading-relaxed text-muted-foreground text-pretty">{member.specialty}</p>
+      ) : null}
+      <div className="mt-auto pt-4">
+        <ContactLinks name={member.name} email={member.email} linkedin={member.linkedin} />
+      </div>
+    </li>
+  )
+}
+
+function AlumniCard({ member }: { member: Member }) {
+  const about = member.introduction || member.specialty
+  const header = (
+    <span className="flex min-w-0 flex-col">
+      <span className="font-medium text-foreground">{member.name}</span>
+      <span className="text-sm text-muted-foreground">{member.role}</span>
+    </span>
+  )
+  return (
+    <li className="rounded-xl border border-border bg-card">
+      {about ? (
+        <details className="group">
+          <summary className="flex cursor-pointer list-none items-start justify-between gap-3 rounded-xl px-4 py-3 transition hover:bg-surface [&::-webkit-details-marker]:hidden">
+            {header}
+            <ChevronDown aria-hidden="true" className="mt-1 size-4 shrink-0 text-muted-foreground transition group-open:rotate-180" />
+            <span className="sr-only">Toggle introduction for {member.name}</span>
+          </summary>
+          <p className="px-4 pb-4 text-sm leading-relaxed text-muted-foreground">{about}</p>
+        </details>
+      ) : (
+        <div className="px-4 py-3">{header}</div>
+      )}
+    </li>
+  )
+}
+
+function GroupHeading({ title, id }: { title: string; id?: string }) {
+  return (
+    <div className="mb-6 flex items-baseline gap-3 border-b border-border pb-3">
+      <h2 id={id} className="font-serif text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">{title}</h2>
+    </div>
+  )
+}
+
 export function TeamSection({ content }: TeamSectionProps) {
   const { data, html } = content
-  const [openAlumni, setOpenAlumni] = useState<Record<string, boolean>>({})
-  const piEmailHref = normalizeEmailLink(data.pi.email)
-  const piLinkedInHref = normalizeExternalLink(data.pi.linkedin)
-  const piMoreInfoHref = normalizeExternalLink(data.pi.moreInfoUrl)
-
-  const toggleAlumni = (name: string) => {
-    setOpenAlumni((current) => ({ ...current, [name]: !current[name] }))
-  }
+  const postdocs = data.groups.find((group) => group.title === "Postdoctoral Researchers")
+  const others = data.groups.filter((group) => group !== postdocs && group.members.length > 0)
+  const banner = data.groupPhoto ?? { image: "/images/team/group_photo.png", alt: "Lab group photo" }
+  const gallery = [
+    ...(data.groupPhoto ? [{ image: "/images/team/group_photo.png", alt: "Earlier ReaLLMASIC Lab group photo" }] : []),
+    ...(data.gallery?.photos ?? []),
+  ]
 
   return (
-    <section id="team" className="py-24 bg-secondary/30">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-wide text-primary-text">
-            {data.eyebrow}
-          </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance">
+    <section id="team" aria-labelledby="team-title">
+      {/* Banner: group photo with the page title over it. */}
+      <div className="relative isolate overflow-hidden bg-ink text-ink-foreground">
+        <img
+          {...responsiveImage(banner.image, "100vw", 1600)}
+          alt={banner.alt}
+          loading="eager"
+          className="absolute inset-0 -z-10 h-full w-full object-cover object-[center_35%]"
+        />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/60 to-ink/10" />
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-r from-ink/80 via-ink/20 to-transparent" />
+        <div className="mx-auto flex min-h-[26rem] max-w-7xl flex-col justify-end px-6 pt-32 pb-12 sm:min-h-[30rem] lg:px-8">
+          <p className="eyebrow !text-ink-gold">{data.eyebrow}</p>
+          <h1 id="team-title" className="mt-3 font-serif text-4xl font-semibold tracking-tight text-balance drop-shadow sm:text-5xl lg:text-6xl">
             {data.title}
           </h1>
-          <Markdown
-            html={html}
-            className="mt-4 text-lg text-muted-foreground text-pretty"
+          <Markdown html={html} className="mt-4 max-w-2xl text-lg leading-relaxed text-ink-foreground/85" />
+        </div>
+      </div>
+
+      <div className="mx-auto max-w-7xl space-y-20 px-6 py-16 lg:px-8">
+        <div className="grid gap-6 lg:grid-cols-2">
+          <FeatureCard
+            label="Principal Investigator"
+            name={data.pi.name}
+            role={data.pi.role}
+            specialty={data.pi.specialty}
+            image={data.pi.image}
+            initials={data.pi.initials}
+            email={data.pi.email}
+            linkedin={data.pi.linkedin}
+            moreInfo={data.pi.moreInfoUrl}
           />
         </div>
-
-        <div className="mt-16 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-6">
-          <div className="col-span-full grid grid-cols-1 items-center gap-6 md:grid-cols-2">
-            <img
-              {...responsiveImage(data.groupPhoto?.image ?? "/images/team/group_photo.png", "(max-width: 767px) calc(100vw - 48px), (max-width: 1280px) calc(50vw - 44px), 596px")}
-              alt={data.groupPhoto?.alt ?? "Lab group photo"}
-              loading="eager"
-              className="h-auto w-full max-w-5xl mx-auto rounded-xl"
+        {postdocs?.members.length ? (
+          <div className="-mt-12 grid gap-6 lg:grid-cols-2">
+          {postdocs.members.map((member) => (
+            <FeatureCard
+              key={member.name}
+              label={postdocs.title}
+              name={member.name}
+              role={member.role}
+              specialty={member.specialty}
+              image={member.image}
+              initials={member.initials}
+              email={member.email}
+              linkedin={member.linkedin}
             />
-            {data.groupPhoto ? (
-              <img
-                {...responsiveImage("/images/team/group_photo.png", "(max-width: 767px) calc(100vw - 48px), (max-width: 1280px) calc(50vw - 44px), 596px")}
-                alt="Earlier ReaLLMASIC Lab group photo"
-                className="h-auto w-full mx-auto rounded-xl"
-              />
-            ) : null}
+          ))}
           </div>
-          <div className="grid grid-rows-[auto_1fr] gap-6 lg:col-span-2 lg:col-start-2">
-            <h2 className="text-lg font-semibold text-foreground text-center">
-              Principal Investigator
-            </h2>
-            <Card className="group transition-all hover:border-primary/50 bg-card">
-              <CardHeader className="text-center">
-                <Avatar className="h-24 w-24 mx-auto mb-4">
-                  {data.pi.image ? (
-                    <AvatarImage {...responsiveImage(data.pi.image, "96px", 192)} alt={data.pi.name} />
-                  ) : null}
-                  <AvatarFallback className="bg-primary/10 text-primary-text text-lg">
-                    {data.pi.initials}
-                  </AvatarFallback>
-                </Avatar>
-                <CardTitle className="text-foreground">{data.pi.name}</CardTitle>
-                <CardDescription className="text-primary-text font-medium">
-                  {data.pi.role}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="mt-auto text-center">
-                {piMoreInfoHref ? (
-                  <Link
-                    href={piMoreInfoHref}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="text-sm text-muted-foreground underline underline-offset-4 hover:text-primary-text"
-                  >
-                    More Info
-                  </Link>
-                ) : (
-                  <p className="text-sm text-muted-foreground mb-4">
-                    {data.pi.specialty}
-                  </p>
-                )}
-                <div className="flex justify-center gap-3">
-                  {piEmailHref ? (
-                    <Link
-                      href={piEmailHref}
-                      className="p-2 rounded-full bg-secondary hover:bg-primary/20 transition-colors"
-                    >
-                      <Mail className="h-4 w-4 text-muted-foreground hover:text-primary-text" />
-                      <span className="sr-only">Email {data.pi.name}</span>
-                    </Link>
-                  ) : null}
-                  {piLinkedInHref ? (
-                    <Link
-                      href={piLinkedInHref}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="p-2 rounded-full bg-secondary hover:bg-primary/20 transition-colors"
-                    >
-                      <Linkedin className="h-4 w-4 text-muted-foreground hover:text-primary-text" />
-                      <span className="sr-only">{data.pi.name} on LinkedIn</span>
-                    </Link>
-                  ) : null}
-                </div>
-              </CardContent>
-            </Card>
-          </div>
+        ) : null}
 
-          {data.groups.map((group) => {
-            if (!group.members.length) {
-              return null
-            }
+        {others.map((group) => {
+          const isAlumni = group.title.toLowerCase().includes("alumni")
+          return (
+            <div key={group.title}>
+              <GroupHeading title={group.title} />
+              {isAlumni ? (
+                <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                  {group.members.map((member) => <AlumniCard key={member.name} member={member} />)}
+                </ul>
+              ) : (
+                <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {group.members.map((member) => <MemberCard key={member.name} member={member} />)}
+                </ul>
+              )}
+            </div>
+          )
+        })}
 
-            const isAlumni = group.title.toLowerCase().includes("alumni")
-            const isPostdoc = group.title === "Postdoctoral Researchers"
-
-            return (
-              <div key={group.title} className={isPostdoc ? "grid grid-rows-[auto_1fr] gap-6 lg:col-span-2" : "col-span-full space-y-6"}>
-                <div>
-                  <h2 className="text-lg font-semibold text-foreground text-center">
-                    {group.title}
-                  </h2>
-                </div>
-                {isAlumni ? (
-                  <div className="space-y-3">
-                    {group.members.map((member) => (
-                      <div
-                        key={member.name}
-                        className="rounded-md border border-border bg-card/60 px-4 py-3"
-                      >
-                        <div className="flex items-start justify-between gap-4">
-                          <div>
-                            <p className="font-medium text-foreground">
-                              {member.name}
-                            </p>
-                            <p className="text-sm text-muted-foreground">
-                              {member.role}
-                            </p>
-                          </div>
-                          {member.introduction || member.specialty ? (
-                            <Button
-                              variant="outline"
-                              size="icon"
-                              onClick={() => toggleAlumni(member.name)}
-                              aria-expanded={!!openAlumni[member.name]}
-                              aria-label={`Toggle introduction for ${member.name}`}
-                            >
-                              {openAlumni[member.name] ? (
-                                <Minus className="h-4 w-4" />
-                              ) : (
-                                <Plus className="h-4 w-4" />
-                              )}
-                            </Button>
-                          ) : null}
-                        </div>
-                        {openAlumni[member.name] && (member.introduction || member.specialty) ? (
-                          <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
-                            {member.introduction || member.specialty}
-                          </p>
-                        ) : null}
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className={isPostdoc ? "grid grid-cols-1 gap-6" : "grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"}>
-                    {group.members.map((member) => {
-                      const emailHref = normalizeEmailLink(member.email)
-                      const linkedInHref = normalizeExternalLink(member.linkedin)
-
-                      return (
-                        <Card
-                          key={member.name}
-                          className="group transition-all hover:border-primary/50 bg-card"
-                        >
-                        <CardHeader className="text-center">
-                          <Avatar className="h-24 w-24 mx-auto mb-4">
-                            {member.image ? (
-                              <AvatarImage {...responsiveImage(member.image, "96px", 192)} alt={member.name} />
-                            ) : null}
-                            <AvatarFallback className="bg-primary/10 text-primary-text text-lg">
-                              {member.initials}
-                            </AvatarFallback>
-                          </Avatar>
-                          <CardTitle className="text-foreground">{member.name}</CardTitle>
-                          <CardDescription className="text-primary-text font-medium">
-                            {member.role}
-                            {member.started ? (
-                              <span className="block text-xs text-muted-foreground mt-1">
-                                Started {member.started}
-                              </span>
-                            ) : null}
-                          </CardDescription>
-                        </CardHeader>
-                        <CardContent className="text-center">
-                          {member.specialty && (
-                            <p className="text-sm text-muted-foreground mb-4">
-                              {member.specialty}
-                            </p>
-                          )}
-                          <div className="flex justify-center gap-3">
-                            {emailHref ? (
-                              <Link
-                                href={emailHref}
-                                className="p-2 rounded-full bg-secondary hover:bg-primary/20 transition-colors"
-                              >
-                                <Mail className="h-4 w-4 text-muted-foreground hover:text-primary-text" />
-                                <span className="sr-only">Email {member.name}</span>
-                              </Link>
-                            ) : null}
-                            {linkedInHref ? (
-                              <Link
-                                href={linkedInHref}
-                                target="_blank"
-                                rel="noreferrer"
-                                className="p-2 rounded-full bg-secondary hover:bg-primary/20 transition-colors"
-                              >
-                                <Linkedin className="h-4 w-4 text-muted-foreground hover:text-primary-text" />
-                                <span className="sr-only">{member.name} on LinkedIn</span>
-                              </Link>
-                            ) : null}
-                          </div>
-                        </CardContent>
-                        </Card>
-                      )
-                    })}
-                  </div>
-                )}
-              </div>
-            )
-          })}
-        </div>
-        {data.gallery ? (
-          <section aria-labelledby="lab-gallery-title" className="mt-20">
-            <h2 id="lab-gallery-title" className="text-center text-3xl font-bold text-foreground">{data.gallery.title}</h2>
-            <div className="mt-8 grid grid-cols-1 gap-8 md:grid-cols-2">
-              {data.gallery.photos.map(photo => (
-                <figure key={photo.image}>
-                  <a href={photo.image} target="_blank" rel="noreferrer" className="block rounded-xl">
-                    <img {...responsiveImage(photo.image, "(max-width: 768px) calc(100vw - 48px), (max-width: 1280px) calc(50vw - 48px), 592px")}
-                      alt={photo.alt} className="h-auto w-full rounded-xl" />
+        {gallery.length > 0 ? (
+          <section aria-labelledby="lab-gallery-title">
+            <GroupHeading id="lab-gallery-title" title={data.gallery?.title ?? "Life in the lab"} />
+            <ul className="grid auto-rows-[11rem] grid-cols-2 gap-4 sm:auto-rows-[14rem] lg:grid-cols-4">
+              {gallery.map((photo, index) => (
+                <li key={photo.image} className={cn(index === 0 && "col-span-2 row-span-2")}>
+                  <a href={photo.image} target="_blank" rel="noreferrer" className="group block h-full overflow-hidden rounded-2xl">
+                    <img
+                      {...responsiveImage(photo.image, index === 0 ? "(max-width: 1024px) 100vw, 640px" : "(max-width: 1024px) 50vw, 320px")}
+                      alt={photo.alt}
+                      className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.04]"
+                    />
                     <span className="sr-only">Open larger photo (new tab)</span>
                   </a>
-                </figure>
+                </li>
               ))}
-            </div>
+            </ul>
           </section>
         ) : null}
       </div>

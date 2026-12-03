@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import type { ContactContent, SectionContent } from "@/lib/content"
 import { MapPin, Mail, Phone, Clock } from "lucide-react"
+import { PageHeader } from "@/components/page-header"
 
 const iconMap = { MapPin, Mail, Phone, Clock }
 
@@ -34,22 +35,14 @@ export function ContactSection({ content }: ContactSectionProps) {
   }
 
   return (
-    <section id="contact" className="py-24">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-wide text-primary-text">
-            {data.eyebrow}
-          </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance">
-            {data.title}
-          </h1>
-          <div
-            className="mt-4 text-lg text-muted-foreground text-pretty"
-            dangerouslySetInnerHTML={{ __html: html }}
-          />
-        </div>
-
-        <div className="mt-16 grid grid-cols-1 gap-8 lg:grid-cols-2">
+    <section id="contact">
+      <PageHeader
+        eyebrow={data.eyebrow}
+        title={data.title}
+        description={<div dangerouslySetInnerHTML={{ __html: html }} />}
+      />
+      <div className="mx-auto max-w-7xl px-6 py-14 lg:px-8">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
           {/* Contact Form */}
           <Card className="bg-card">
             <CardHeader>

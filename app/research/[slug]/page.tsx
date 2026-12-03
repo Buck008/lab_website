@@ -2,8 +2,8 @@ import type { Metadata } from "next"
 import { contentSocialImage, pageMetadata } from "@/lib/metadata"
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
+import { ArrowLeft } from "lucide-react"
+import { PageHeader } from "@/components/page-header"
 import { Footer } from "@/components/footer"
 import { Header } from "@/components/header"
 import { Markdown } from "@/components/markdown"
@@ -52,47 +52,39 @@ export default async function ResearchDetailPage({ params }: ResearchDetailPageP
     <div className="min-h-screen bg-background">
       <Header content={content.header.data} />
       <main id="main-content" tabIndex={-1}>
-        <section className="pt-32 pb-20">
-          <div className="mx-auto max-w-5xl px-6 lg:px-8">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <p className="text-sm font-semibold uppercase tracking-wide text-primary-text">
-                  {area.catchPhrase ?? "Research Focus"}
-                </p>
-                <h1 className="mt-3 text-4xl font-bold tracking-tight text-foreground sm:text-5xl text-balance">
-                  {area.title}
-                </h1>
-              </div>
-              <Button variant="outline" asChild>
-                <Link href="/research">Return to research</Link>
-              </Button>
-            </div>
-
-            <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-              {area.description}
-            </p>
-            <div className="mt-6 flex flex-wrap gap-2">
-              {area.tags.map((tag) => (
-                <Badge key={tag} variant="secondary" className="text-xs">
-                  {tag}
-                </Badge>
-              ))}
-            </div>
-
-            <Markdown
-              html={html}
-              className="mt-10 text-base leading-relaxed text-foreground/90 [&_h2]:mt-10 [&_h2]:text-2xl [&_h2]:font-semibold [&_h3]:mt-8 [&_h3]:text-xl [&_h3]:font-semibold [&_p]:mt-4 [&_ul]:mt-4 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:mt-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_a]:text-primary-text [&_a]:underline [&_img]:mt-6 [&_img]:rounded-xl [&_img]:border [&_img]:border-border"
-            />
-
-            {!html ? (
-              <div className="mt-10 rounded-xl border border-dashed border-border bg-card p-6 text-sm text-muted-foreground">
-                Detailed content will be added here soon.
-              </div>
-            ) : null}
+        <PageHeader
+          eyebrow={area.catchPhrase ?? "Research Focus"}
+          title={area.title}
+          description={<p>{area.description}</p>}
+          aside={
+            <Link
+              href="/research"
+              className="inline-flex h-10 items-center gap-2 rounded-full border border-border bg-background px-4 text-sm font-semibold text-foreground transition hover:border-primary hover:text-primary-text"
+            >
+              <ArrowLeft aria-hidden="true" className="size-4" />
+              Return to research
+            </Link>
+          }
+        >
+          <div className="mt-6 flex flex-wrap gap-2">
+            {area.tags.map((tag) => (
+              <span key={tag} className="rounded-full border border-border bg-background px-3 py-1 text-xs font-medium text-secondary-foreground">
+                {tag}
+              </span>
+            ))}
           </div>
+        </PageHeader>
+        <section aria-label={area.title} className="mx-auto max-w-4xl px-6 py-14 lg:px-8">
+          <Markdown html={html} className="article-body" />
+
+          {!html ? (
+            <div className="rounded-xl border border-dashed border-border bg-card p-6 text-sm text-muted-foreground">
+              Detailed content will be added here soon.
+            </div>
+          ) : null}
         </section>
       </main>
-      <Footer content={content.footer.data} />
+      <Footer content={content.footer.data} links={content.header.data.links} contact={content.contact.data} />
     </div>
   )
 }

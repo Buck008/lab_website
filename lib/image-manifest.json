@@ -45,6 +45,11 @@
         "src": "/optimized/gds/bcc.png-768.webp",
         "width": 768,
         "bytes": 81494
+      },
+      {
+        "src": "/optimized/gds/bcc.png-914.webp",
+        "width": 914,
+        "bytes": 107266
       }
     ]
   },
@@ -67,6 +72,11 @@
         "src": "/optimized/gds/edgellm.png-768.webp",
         "width": 768,
         "bytes": 120594
+      },
+      {
+        "src": "/optimized/gds/edgellm.png-956.webp",
+        "width": 956,
+        "bytes": 181588
       }
     ]
   },
@@ -89,6 +99,11 @@
         "src": "/optimized/gds/probe_attack_detector.png-768.webp",
         "width": 768,
         "bytes": 96666
+      },
+      {
+        "src": "/optimized/gds/probe_attack_detector.png-820.webp",
+        "width": 820,
+        "bytes": 119722
       }
     ]
   },
@@ -111,6 +126,11 @@
         "src": "/optimized/gds/sscl2024.png-768.webp",
         "width": 768,
         "bytes": 147904
+      },
+      {
+        "src": "/optimized/gds/sscl2024.png-898.webp",
+        "width": 898,
+        "bytes": 182414
       }
     ]
   },
@@ -133,6 +153,11 @@
         "src": "/optimized/gds/sscm2024.png-768.webp",
         "width": 768,
         "bytes": 100134
+      },
+      {
+        "src": "/optimized/gds/sscm2024.png-1026.webp",
+        "width": 1026,
+        "bytes": 167902
       }
     ]
   },
@@ -155,6 +180,11 @@
         "src": "/optimized/gds/sscm24.png-768.webp",
         "width": 768,
         "bytes": 75366
+      },
+      {
+        "src": "/optimized/gds/sscm24.png-1018.webp",
+        "width": 1018,
+        "bytes": 100578
       }
     ]
   },
@@ -919,29 +949,29 @@
     ]
   },
   "/images/research/tapeouts.png": {
-    "width": 1373,
-    "height": 686,
-    "originalBytes": 647408,
+    "width": 1800,
+    "height": 947,
+    "originalBytes": 1111947,
     "variants": [
       {
         "src": "/optimized/research/tapeouts.png-192.webp",
         "width": 192,
-        "bytes": 18002
+        "bytes": 17992
       },
       {
         "src": "/optimized/research/tapeouts.png-480.webp",
         "width": 480,
-        "bytes": 81468
+        "bytes": 75970
       },
       {
         "src": "/optimized/research/tapeouts.png-960.webp",
         "width": 960,
-        "bytes": 308898
+        "bytes": 253290
       },
       {
-        "src": "/optimized/research/tapeouts.png-1373.webp",
-        "width": 1373,
-        "bytes": 423930
+        "src": "/optimized/research/tapeouts.png-1800.webp",
+        "width": 1800,
+        "bytes": 709064
       }
     ]
   },
@@ -1093,24 +1123,29 @@
     ]
   },
   "/images/team/junyi_photo.jpg": {
-    "width": 512,
-    "height": 512,
-    "originalBytes": 29129,
+    "width": 1000,
+    "height": 1000,
+    "originalBytes": 76958,
     "variants": [
       {
         "src": "/optimized/team/junyi_photo.jpg-192.webp",
         "width": 192,
-        "bytes": 3032
+        "bytes": 3600
       },
       {
         "src": "/optimized/team/junyi_photo.jpg-480.webp",
         "width": 480,
-        "bytes": 12616
+        "bytes": 13048
       },
       {
-        "src": "/optimized/team/junyi_photo.jpg-512.webp",
-        "width": 512,
-        "bytes": 15028
+        "src": "/optimized/team/junyi_photo.jpg-960.webp",
+        "width": 960,
+        "bytes": 35302
+      },
+      {
+        "src": "/optimized/team/junyi_photo.jpg-1000.webp",
+        "width": 1000,
+        "bytes": 38598
       }
     ]
   },
@@ -1385,6 +1420,190 @@
         "src": "/optimized/team/alex_photo.webp-600.webp",
         "width": 600,
         "bytes": 18714
+      }
+    ]
+  },
+  "/images/lab_crest.png": {
+    "width": 256,
+    "height": 250,
+    "originalBytes": 117694,
+    "variants": [
+      {
+        "src": "/optimized/lab_crest-96.webp",
+        "width": 96,
+        "bytes": 2890
+      },
+      {
+        "src": "/optimized/lab_crest-192.webp",
+        "width": 192,
+        "bytes": 6116
+      },
+      {
+        "src": "/optimized/lab_crest-256.webp",
+        "width": 256,
+        "bytes": 8382
+      }
+    ]
+  },
+  "/images/research/circuit4ai/adamx_formats.png": {
+    "width": 1260,
+    "height": 691,
+    "originalBytes": 121051,
+    "variants": [
+      {
+        "src": "/optimized/research/circuit4ai/adamx_formats.png-192.webp",
+        "width": 192,
+        "bytes": 14380
+      },
+      {
+        "src": "/optimized/research/circuit4ai/adamx_formats.png-480.webp",
+        "width": 480,
+        "bytes": 40290
+      },
+      {
+        "src": "/optimized/research/circuit4ai/adamx_formats.png-960.webp",
+        "width": 960,
+        "bytes": 82956
+      },
+      {
+        "src": "/optimized/research/circuit4ai/adamx_formats.png-1260.webp",
+        "width": 1260,
+        "bytes": 42670
+      }
+    ]
+  },
+  "/images/research/biosensor/simfony_chip.png": {
+    "width": 1050,
+    "height": 463,
+    "originalBytes": 584864,
+    "variants": [
+      {
+        "src": "/optimized/research/biosensor/simfony_chip.png-192.webp",
+        "width": 192,
+        "bytes": 23262
+      },
+      {
+        "src": "/optimized/research/biosensor/simfony_chip.png-480.webp",
+        "width": 480,
+        "bytes": 113508
+      },
+      {
+        "src": "/optimized/research/biosensor/simfony_chip.png-960.webp",
+        "width": 960,
+        "bytes": 369044
+      },
+      {
+        "src": "/optimized/research/biosensor/simfony_chip.png-1050.webp",
+        "width": 1050,
+        "bytes": 405704
+      }
+    ]
+  },
+  "/images/research/ai4circuit/circuitsdna_framework.png": {
+    "width": 2000,
+    "height": 603,
+    "originalBytes": 521113,
+    "variants": [
+      {
+        "src": "/optimized/research/ai4circuit/circuitsdna_framework.png-192.webp",
+        "width": 192,
+        "bytes": 12876
+      },
+      {
+        "src": "/optimized/research/ai4circuit/circuitsdna_framework.png-480.webp",
+        "width": 480,
+        "bytes": 55548
+      },
+      {
+        "src": "/optimized/research/ai4circuit/circuitsdna_framework.png-960.webp",
+        "width": 960,
+        "bytes": 153304
+      },
+      {
+        "src": "/optimized/research/ai4circuit/circuitsdna_framework.png-2000.webp",
+        "width": 2000,
+        "bytes": 351142
+      }
+    ]
+  },
+  "/images/gds/simfony.png": {
+    "width": 786,
+    "height": 413,
+    "originalBytes": 751226,
+    "variants": [
+      {
+        "src": "/optimized/gds/simfony.png-192.webp",
+        "width": 192,
+        "bytes": 4130
+      },
+      {
+        "src": "/optimized/gds/simfony.png-384.webp",
+        "width": 384,
+        "bytes": 13590
+      },
+      {
+        "src": "/optimized/gds/simfony.png-768.webp",
+        "width": 768,
+        "bytes": 36248
+      },
+      {
+        "src": "/optimized/gds/simfony.png-786.webp",
+        "width": 786,
+        "bytes": 37242
+      }
+    ]
+  },
+  "/images/gds/cryosieve.png": {
+    "width": 1071,
+    "height": 1077,
+    "originalBytes": 1324949,
+    "variants": [
+      {
+        "src": "/optimized/gds/cryosieve.png-192.webp",
+        "width": 192,
+        "bytes": 9374
+      },
+      {
+        "src": "/optimized/gds/cryosieve.png-384.webp",
+        "width": 384,
+        "bytes": 42046
+      },
+      {
+        "src": "/optimized/gds/cryosieve.png-768.webp",
+        "width": 768,
+        "bytes": 204522
+      },
+      {
+        "src": "/optimized/gds/cryosieve.png-1071.webp",
+        "width": 1071,
+        "bytes": 408068
+      }
+    ]
+  },
+  "/images/gds/edram_readout.png": {
+    "width": 860,
+    "height": 898,
+    "originalBytes": 21902,
+    "variants": [
+      {
+        "src": "/optimized/gds/edram_readout.png-192.webp",
+        "width": 192,
+        "bytes": 3090
+      },
+      {
+        "src": "/optimized/gds/edram_readout.png-384.webp",
+        "width": 384,
+        "bytes": 7516
+      },
+      {
+        "src": "/optimized/gds/edram_readout.png-768.webp",
+        "width": 768,
+        "bytes": 18688
+      },
+      {
+        "src": "/optimized/gds/edram_readout.png-860.webp",
+        "width": 860,
+        "bytes": 22172
       }
     ]
   }

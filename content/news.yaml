@@ -109,6 +109,15 @@ items:
     link:
       label: "Conference program"
       href: "https://epapers2.org/esserc2026/ESR/session_view.php?print=1&session_id=29"
+  - slug: "circuitsdna-accepted-at-asp-dac-2027"
+    title: "CircuitsDNA accepted at ASP-DAC 2027"
+    date: "Sep 1, 2026"
+    category: "Publication"
+    summary: >-
+      Congratulations to Ruichen Qi and Junyi Luo on CircuitsDNA, accepted at ASP-DAC 2027, and to all coauthors! CircuitsDNA uses evolutionary synthesis to discover arithmetic circuits that support multiple accuracy modes within a single circuit.
+    link:
+      label: "Read the preprint"
+      href: "https://arxiv.org/abs/2609.01735"
   - slug: "tutorial-on-ai-assisted-ams-design-at-mwscas-2026-thanks-to-prof-vishal-saxena-for-hosting-the-session"
     title: "Exploring AI-assisted analog design at MWSCAS 2026"
     date: "Aug 11, 2026"

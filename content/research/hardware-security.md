@@ -1,3 +1,4 @@
+<a id="open-se-cura"></a>
 ## Open-Source Hardware Root of Trust [[1]](#ref-1)
 
 Open Se Cura builds on the open-source OpenTitan hardware root of trust (HRoT) and offers several key contributions:

@@ -1,31 +1,44 @@
 "use client"
 
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { NavigationDropdown } from "@/components/navigation-dropdown"
-import { responsiveImage } from "@/lib/responsive-images"
-import { useRef, useState } from "react"
+import { BrandMark } from "@/components/brand-mark"
+import { useRef, useState, useSyncExternalStore } from "react"
 import { Menu, Moon, Sun, X } from "lucide-react"
 import { useTheme } from "next-themes"
 import { Button } from "@/components/ui/button"
 import type { HeaderContent } from "@/lib/content"
+import { cn } from "@/lib/utils"
 
 type HeaderProps = {
   content: HeaderContent
 }
 
+export function isActivePath(pathname: string | null, href: string) {
+  if (!pathname) return false
+  if (href === "/") return pathname === "/"
+  return pathname === href || pathname.startsWith(`${href}/`)
+}
+
 export function Header({ content }: HeaderProps) {
+  const pathname = usePathname()
   const mobileTrigger = useRef<HTMLButtonElement>(null)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const { resolvedTheme, setTheme } = useTheme()
-  const showAccent = content.brand.includes(content.brandAccent)
-  const brandRemainder = showAccent
-    ? content.brand.replace(content.brandAccent, "").trim()
-    : content.brand
-  const isDark = resolvedTheme === "dark"
+  // The theme is only known in the browser; render the light icon until hydrated.
+  const hydrated = useSyncExternalStore(() => () => {}, () => true, () => false)
+  const isDark = hydrated && resolvedTheme === "dark"
 
   const toggleTheme = () => {
     setTheme(isDark ? "light" : "dark")
   }
+
+  const themeIcon = isDark ? (
+    <Sun className="h-5 w-5 transition-transform duration-300 ease-out hover:rotate-12" />
+  ) : (
+    <Moon className="h-5 w-5 transition-transform duration-300 ease-out hover:-rotate-12" />
+  )
 
   return (
     <>
@@ -35,29 +48,14 @@ export function Header({ content }: HeaderProps) {
         setMobileMenuOpen(false)
         mobileTrigger.current?.focus()
       }
-    }} className="sticky top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
-      <nav aria-label="Main navigation" className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
-        <div className="flex xl:flex-1">
-          <Link href="/" className="-m-1.5 p-1.5 flex items-center gap-3">
-            <img
-              {...responsiveImage("/images/lab_logo.png", "120px", 192)}
-              loading="eager"
-              alt="ReaLLMASIC Lab logo"
-              className="h-10 w-auto"
-            />
-            <span className="text-xl font-bold tracking-tight text-foreground">
-              {showAccent ? (
-                <>
-                  <span className="text-primary-text">{content.brandAccent}</span>{" "}
-                  {brandRemainder}
-                </>
-              ) : (
-                content.brand
-              )}
-            </span>
+    }} className="sticky top-0 left-0 right-0 z-50 border-b border-border/80 bg-background/85 backdrop-blur-md supports-[backdrop-filter]:bg-background/75">
+      <nav aria-label="Main navigation" className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-6 lg:px-8">
+        <div className="flex shrink-0">
+          <Link href="/" className="-m-1.5 rounded-lg p-1.5" aria-label={`${content.brand} home`}>
+            <BrandMark brand={content.brand} accent={content.brandAccent} />
           </Link>
         </div>
-        <div className="flex xl:hidden">
+        <div className="flex items-center gap-1 xl:hidden">
           <Button
             variant="ghost"
             size="icon"
@@ -74,51 +72,59 @@ export function Header({ content }: HeaderProps) {
             )}
           </Button>
         </div>
-        <div className="hidden xl:flex xl:items-center xl:gap-x-8">
-          {content.links.map((link) =>
-            link.children && link.children.length > 0 ? (
-              <NavigationDropdown key={link.name} link={link} />
+        <div className="hidden xl:flex xl:items-center xl:gap-x-1">
+          {content.links.map((link) => {
+            const active = isActivePath(pathname, link.href)
+            return link.children && link.children.length > 0 ? (
+              <NavigationDropdown key={link.name} link={link} active={active} pathname={pathname} />
             ) : (
               <Link
                 key={link.name}
                 href={link.href}
-                className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary-text"
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "relative rounded-md px-3 py-2 text-sm font-medium transition-colors",
+                  active
+                    ? "text-foreground after:absolute after:inset-x-3 after:-bottom-[13px] after:h-0.5 after:rounded-full after:bg-primary"
+                    : "text-muted-foreground hover:bg-secondary hover:text-foreground",
+                )}
               >
                 {link.name}
               </Link>
-            ),
-          )}
-        </div>
-        <div className="hidden xl:flex xl:flex-1 xl:justify-end">
+            )
+          })}
+          <span aria-hidden="true" className="mx-2 h-5 w-px bg-border" />
           <Button
             variant="ghost"
             size="icon"
             onClick={toggleTheme}
             aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
           >
-            {isDark ? (
-              <Sun className="h-5 w-5 transition-transform duration-300 ease-out hover:rotate-12" />
-            ) : (
-              <Moon className="h-5 w-5 transition-transform duration-300 ease-out hover:-rotate-12" />
-            )}
+            {themeIcon}
           </Button>
         </div>
       </nav>
 
       {/* Mobile menu */}
-        <div id="mobile-navigation" hidden={!mobileMenuOpen} className="xl:hidden">
-          <div className="space-y-1 px-6 pb-4">
-            {content.links.map((link) => (
+        <div id="mobile-navigation" hidden={!mobileMenuOpen} className="border-t border-border xl:hidden">
+          <div className="mx-auto max-w-7xl space-y-1 px-6 py-4">
+            {content.links.map((link) => {
+              const active = isActivePath(pathname, link.href)
+              return (
               <div key={link.name}>
                 <Link
                   href={link.href}
-                  className="block py-2 text-base font-medium text-muted-foreground transition-colors hover:text-primary-text"
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "block rounded-md px-3 py-2 text-base font-medium transition-colors",
+                    active ? "bg-secondary text-foreground" : "text-muted-foreground hover:text-primary-text",
+                  )}
                   onClick={() => setMobileMenuOpen(false)}
                 >
                   {link.name}
                 </Link>
                 {link.children && link.children.length > 0 ? (
-                  <div className="ml-4 border-l border-border pl-4">
+                  <div className="ml-6 border-l border-border pl-3">
                     {link.children.map((child) => (
                       <Link
                         key={child.name}
@@ -132,19 +138,16 @@ export function Header({ content }: HeaderProps) {
                   </div>
                 ) : null}
               </div>
-            ))}
+              )
+            })}
             <Button
               variant="ghost"
               size="icon"
               onClick={toggleTheme}
               aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-              className="mt-4"
+              className="mt-2"
             >
-              {isDark ? (
-                <Sun className="h-5 w-5 transition-transform duration-300 ease-out hover:rotate-12" />
-              ) : (
-                <Moon className="h-5 w-5 transition-transform duration-300 ease-out hover:-rotate-12" />
-              )}
+              {themeIcon}
             </Button>
           </div>
         </div>
