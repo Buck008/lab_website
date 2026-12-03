@@ -1424,24 +1424,24 @@
     ]
   },
   "/images/lab_crest.png": {
-    "width": 256,
-    "height": 250,
-    "originalBytes": 117694,
+    "width": 417,
+    "height": 512,
+    "originalBytes": 19588,
     "variants": [
       {
         "src": "/optimized/lab_crest-96.webp",
         "width": 96,
-        "bytes": 2890
+        "bytes": 5654
       },
       {
         "src": "/optimized/lab_crest-192.webp",
         "width": 192,
-        "bytes": 6116
+        "bytes": 11508
       },
       {
-        "src": "/optimized/lab_crest-256.webp",
-        "width": 256,
-        "bytes": 8382
+        "src": "/optimized/lab_crest-417.webp",
+        "width": 417,
+        "bytes": 20658
       }
     ]
   },
@@ -1604,6 +1604,33 @@
         "src": "/optimized/gds/edram_readout.png-860.webp",
         "width": 860,
         "bytes": 22172
+      }
+    ]
+  },
+  "/images/gds/silk_yokatta.png": {
+    "width": 1334,
+    "height": 1077,
+    "originalBytes": 2258690,
+    "variants": [
+      {
+        "src": "/optimized/gds/silk_yokatta.png-192.webp",
+        "width": 192,
+        "bytes": 8182
+      },
+      {
+        "src": "/optimized/gds/silk_yokatta.png-384.webp",
+        "width": 384,
+        "bytes": 35948
+      },
+      {
+        "src": "/optimized/gds/silk_yokatta.png-768.webp",
+        "width": 768,
+        "bytes": 145190
+      },
+      {
+        "src": "/optimized/gds/silk_yokatta.png-1280.webp",
+        "width": 1280,
+        "bytes": 312148
       }
     ]
   }
