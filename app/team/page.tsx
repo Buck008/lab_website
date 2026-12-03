@@ -51,7 +51,7 @@ export default async function TeamPage() {
       <main id="main-content" tabIndex={-1}>
         <TeamSection content={content.team} />
       </main>
-      <Footer content={content.footer.data} />
+      <Footer content={content.footer.data} links={content.header.data.links} contact={content.contact.data} />
     </div>
   )
 }

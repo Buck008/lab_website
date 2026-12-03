@@ -25,7 +25,7 @@ for (const file of await walk(sourceDir)) {
   // Preserve small labels and line art with lossless encoding at each size.
   const diagram = /^(research|publications|fundings)\//.test(relative) || relative === "lab_logo.png" || relative === "news/0925_webinar.png"
   const decorative = relative.startsWith("gds/")
-  const maxWidth = diagram ? width : Math.min(width, decorative ? 768 : 1600)
+  const maxWidth = diagram ? width : Math.min(width, decorative ? 1280 : 1600)
   const steps = decorative ? [192, 384, 768] : [192, 480, 960]
   const sizes = [...new Set([...steps, maxWidth].filter(size => size <= maxWidth))].sort((a, b) => a - b)
   const variants = []

@@ -19,7 +19,7 @@ export default async function NewsPage() {
       <main id="main-content" tabIndex={-1}>
         <NewsSection content={content.news} />
       </main>
-      <Footer content={content.footer.data} />
+      <Footer content={content.footer.data} links={content.header.data.links} contact={content.contact.data} />
     </div>
   )
 }

@@ -1,5 +1,19 @@
+eyebrow: "Brown University"
 titleHighlight: "ReaLLMASIC"
 titleLineOne: "Lab"
 titleLineTwo: "AI for Chips. Chips for AI."
+primaryButton: "Explore our research"
+secondaryButton: "Publications"
+# Chip layouts that fade in and out across the homepage hero background.
+showcase:
+  - image: "/images/gds/cryosieve.png"
+  - image: "/images/gds/edgellm.png"
+  - image: "/images/gds/simfony.png"
+  - image: "/images/gds/sscm24.png"
+  - image: "/images/gds/edram_readout.png"
+  - image: "/images/gds/bcc.png"
+  - image: "/images/gds/sscl2024.png"
+  - image: "/images/gds/probe_attack_detector.png"
+  - image: "/images/gds/sscm2024.png"
 description: >-
   At Brown University, we develop AI tools for chip design and energy-efficient chips for computing and sensing.

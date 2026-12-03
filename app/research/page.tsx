@@ -21,7 +21,7 @@ export default async function ResearchPage() {
         <ResearchSection content={content.research} />
         <TapeoutsSection />
       </main>
-      <Footer content={content.footer.data} />
+      <Footer content={content.footer.data} links={content.header.data.links} contact={content.contact.data} />
     </div>
   )
 }

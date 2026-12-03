@@ -6,26 +6,34 @@
 :root {
   --background: oklch(1 0 0);
   --foreground: oklch(0.26 0.03 60);
-  --card: oklch(0.99 0.015 90);
+  --card: oklch(1 0 0);
   --card-foreground: oklch(0.26 0.03 60);
-  --popover: oklch(0.99 0.015 90);
+  --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.26 0.03 60);
   --primary: oklch(0.74 0.11 80);
   /* Separate readable gold text from decorative fills and button backgrounds. */
   --primary-text: oklch(0.46 0.085 80);
   --primary-text-hover: oklch(0.40 0.075 80);
   --primary-foreground: oklch(0.18 0.02 60);
-  --secondary: oklch(0.94 0.025 90);
+  --secondary: oklch(0.955 0.02 88);
   --secondary-foreground: oklch(0.32 0.03 60);
-  --muted: oklch(0.93 0.02 85);
+  --muted: oklch(0.955 0.015 85);
   --muted-foreground: oklch(0.48 0.03 70);
   --accent: oklch(0.42 0.06 60);
   --accent-foreground: oklch(0.98 0.01 90);
   --destructive: oklch(0.6 0.2 30);
   --destructive-foreground: oklch(0.98 0.01 90);
-  --border: oklch(0.88 0.02 85);
-  --input: oklch(0.92 0.02 85);
+  --border: oklch(0.9 0.018 85);
+  --input: oklch(0.9 0.018 85);
   --ring: oklch(0.74 0.11 80);
+  /* Warm off-white band for alternating sections. */
+  --surface: oklch(0.978 0.012 85);
+  /* Deep brown "ink" for the hero and footer, echoing the lab crest. */
+  --ink: oklch(0.22 0.025 55);
+  --ink-foreground: oklch(0.96 0.015 85);
+  --ink-muted: oklch(0.78 0.03 80);
+  --ink-border: oklch(0.34 0.03 60);
+  --ink-gold: oklch(0.8 0.115 82);
   --chart-1: oklch(0.72 0.14 180);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -64,6 +72,12 @@
   --border: oklch(0.34 0.02 70);
   --input: oklch(0.3 0.02 70);
   --ring: oklch(0.76 0.1 80);
+  --surface: oklch(0.205 0.02 70);
+  --ink: oklch(0.14 0.015 60);
+  --ink-foreground: oklch(0.94 0.015 85);
+  --ink-muted: oklch(0.74 0.03 80);
+  --ink-border: oklch(0.3 0.02 65);
+  --ink-gold: oklch(0.8 0.11 82);
   --chart-1: oklch(0.76 0.1 80);
   --chart-2: oklch(0.7 0.08 85);
   --chart-3: oklch(0.6 0.06 70);
@@ -82,6 +96,13 @@
 @theme inline {
   --font-sans: var(--font-geist-sans), 'Geist Fallback';
   --font-mono: var(--font-geist-mono), 'Geist Mono Fallback';
+  --font-serif: var(--font-source-serif), Georgia, 'Times New Roman', serif;
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-border: var(--ink-border);
+  --color-ink-gold: var(--ink-gold);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -154,6 +175,55 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
 #main-content { scroll-margin-top: 6rem; }
 .markdown-content a[id] { scroll-margin-top: 6rem; }
 .figure-original-link { display: block; width: fit-content; margin: 0.5rem auto 0; font-size: 0.875rem; }
+
+/* ---- Shared visual language ------------------------------------------- */
+
+/* Small uppercase label above headings. */
+.eyebrow {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--primary-text);
+}
+
+/* Long-form research and news articles. */
+.article-body {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: color-mix(in oklch, var(--foreground) 90%, transparent);
+}
+.article-body > :first-child { margin-top: 0; }
+.article-body h2 {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+  font-family: var(--font-source-serif), Georgia, serif;
+  font-size: 1.75rem;
+  line-height: 1.25;
+  font-weight: 600;
+  color: var(--foreground);
+}
+/* Markdown wraps section anchors (<a id="…"></a>) in empty paragraphs. */
+.article-body > p:has(> a[id]:only-child:empty) { margin: 0; }
+.article-body > h2:first-child,
+.article-body > p:first-child:has(> a[id]:only-child:empty) + h2 { margin-top: 0; padding-top: 0; border-top: 0; }
+.article-body h3 { margin-top: 2rem; font-size: 1.25rem; font-weight: 600; color: var(--foreground); }
+.article-body p, .article-body ul, .article-body ol { margin-top: 1rem; }
+.article-body ul { list-style: disc; padding-left: 1.5rem; }
+.article-body ol { list-style: decimal; padding-left: 1.5rem; }
+.article-body li + li { margin-top: 0.35rem; }
+.article-body li::marker { color: var(--primary-text); }
+.article-body a { color: var(--primary-text); text-decoration: underline; text-underline-offset: 3px; }
+.article-body a:hover { color: var(--primary-text-hover); }
+.article-body img {
+  margin-top: 1.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--border);
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 8px 24px -12px rgb(60 40 20 / 0.18);
+}
+.article-body strong { color: var(--foreground); }
 @media (max-width: 640px) {
   .markdown-content img[data-original-src^="/images/research/"] {
     width: 100% !important;
@@ -287,8 +357,26 @@ a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visib
   .gds-hero,
   .gds-hero-delayed,
   .gds-hero-layer,
+  .hero-chip,
   ::view-transition-old(root),
   ::view-transition-new(root) {
     animation: none;
   }
+}
+
+/* Hero chips: soften only the four edges, keeping each chip's square outline. */
+.hero-chip {
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+    linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 10%, #000 90%, transparent),
+    linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+  mask-composite: intersect;
+}
+
+/* Without motion, the first four hero chips stay on screen, still. */
+@media (prefers-reduced-motion: reduce) {
+  .hero-chip:nth-child(-n + 4) { opacity: 0.8; }
 }

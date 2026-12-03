@@ -1,6 +1,7 @@
 "use client"
 
 import { useMemo, useState } from "react"
+import { ChevronLeft, ChevronRight } from "lucide-react"
 import { responsiveImage } from "@/lib/responsive-images"
 
 type NewsCarouselProps = {
@@ -28,7 +29,7 @@ export function NewsCarousel({ images, altPrefix = "Event photo" }: NewsCarousel
   }
 
   return (
-    <div role="region" aria-roledescription="carousel" aria-label={`${altPrefix} gallery`} className="relative mx-auto mt-10 w-full max-w-2xl overflow-hidden rounded-2xl border border-border bg-white">
+    <div role="region" aria-roledescription="carousel" aria-label={`${altPrefix} gallery`} className="relative mx-auto w-full max-w-3xl overflow-hidden rounded-2xl border border-border bg-white shadow-sm">
       <div className="relative aspect-[16/9]">
         {sanitized.map((src, idx) => idx === index ? (
           <img
@@ -45,20 +46,20 @@ export function NewsCarousel({ images, altPrefix = "Event photo" }: NewsCarousel
         <button
           type="button"
           onClick={goPrev}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background text-sm font-semibold text-foreground shadow-sm hover:bg-secondary"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background/90 text-foreground shadow-md backdrop-blur transition hover:border-primary hover:text-primary-text"
           aria-label="Previous photo"
         >
-          &lt;
+          <ChevronLeft aria-hidden="true" className="size-5" />
         </button>
       </div>
       <div className="absolute inset-y-0 right-3 flex items-center">
         <button
           type="button"
           onClick={goNext}
-          className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background text-sm font-semibold text-foreground shadow-sm hover:bg-secondary"
+          className="flex h-11 w-11 items-center justify-center rounded-full border border-border bg-background/90 text-foreground shadow-md backdrop-blur transition hover:border-primary hover:text-primary-text"
           aria-label="Next photo"
         >
-          &gt;
+          <ChevronRight aria-hidden="true" className="size-5" />
         </button>
       </div>
       <p className="sr-only" aria-live="polite" aria-atomic="true">Photo {index + 1} of {sanitized.length}</p>

@@ -5,10 +5,15 @@ import YAML from "yaml"
 import { slugify } from "@/lib/utils"
 
 export type HeroContent = {
+  eyebrow?: string
   titleHighlight: string
   titleLineOne: string
   titleLineTwo: string
   description: string
+  primaryButton?: string
+  secondaryButton?: string
+  /** Chip layouts fading in and out across the hero background. */
+  showcase?: { image: string; scale?: number }[]
 }
 
 export type AboutContent = {
@@ -22,7 +27,7 @@ export type ResearchContent = {
   eyebrow: string
   title: string
   description: string
-  projects: { title: string; description: string; href: string }[]
+  projects: { title: string; description: string; href: string; image?: string; featured?: boolean }[]
   areas: {
     icon: string
     title: string
@@ -143,6 +148,7 @@ export type HeaderContent = {
 export type FooterContent = {
   brand: string
   brandAccent: string
+  tagline?: string
   logoPath?: string
   social: { name: string; href: string; icon: string }[]
   fundingTitle?: string

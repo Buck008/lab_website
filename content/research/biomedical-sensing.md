@@ -33,6 +33,8 @@ An invited extension accepted by IEEE Transactions on Biomedical Circuits and Sy
 
 Our SIMFONY health-monitoring node integrates HBC, single-inductor multiple-output (SIMO) power delivery, photoplethysmography (PPG), and on-node inference, with 1.2 µW standby power. We bring sensing, communication, power delivery, and inference together in a multiplexed single-inductor, multi-function node.
 
+<img src="/images/research/biosensor/simfony_chip.png" alt="SIMFONY test chip micrograph and its PCB with the external inductor" style="display:block; margin: 0 auto; width:80%; max-width:720px;" />
+
 The paper was presented at ESSERC 2026 in Palma de Mallorca, Spain. [Read our conference announcement](/news/simfony-presented-at-esserc-2026) or [view the conference program](https://epapers2.org/esserc2026/ESR/session_view.php?print=1&session_id=29).
 
 <a id="ref-4"></a>

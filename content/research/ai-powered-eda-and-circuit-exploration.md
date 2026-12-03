@@ -34,7 +34,25 @@ The framework below uses a genetic algorithm to search for approximate-computing
 
 <img src="/images/research/ai4circuit/circuitDNA_diagram.png" alt="Genetic-algorithm framework for approximate circuit synthesis" style="display:block; margin: 0 auto; width:60%; max-width:720px;" />
 
+<a id="circuitsdna"></a>
+## CircuitsDNA: Discovering Unconventional Multi-Accuracy Arithmetic Circuits via Evolutionary Synthesis [[2]](#ref-2)
+
+Edge AI workloads increasingly need arithmetic units that can trade accuracy for efficiency on demand. Existing approximate arithmetic circuits are usually fixed-accuracy, or rely on predefined structures to switch between accuracy levels at runtime.
+
+CircuitsDNA is an evolutionary framework that automatically evolves accuracy-configurable arithmetic circuits, with multiple accuracy modes inside a single circuit. It combines three ideas:
+
+* A multi-threshold verifiability miter that enforces the accuracy requirement of each mode.
+* Resource-limited, verifiability-driven search that cuts verification overhead without sacrificing correctness.
+* Feedback-driven adaptive mutation that favors effective structural changes and speeds up convergence.
+
+<img src="/images/research/ai4circuit/circuitsdna_framework.png" alt="Overview of the CircuitsDNA framework: adaptive mutation, a multi-threshold verifiability miter, and resource-limited verifiability-driven search" style="display:block; margin: 0 auto; width:100%; max-width:720px;" />
+
+The evolved multipliers use substantially less area and power than an exact multiplier while keeping DNN accuracy close to full precision, and the search avoids the stalls seen in conventional methods.
+
+The work has been accepted at ASP-DAC 2027; [read the preprint on arXiv](https://arxiv.org/abs/2609.01735).
+
 <a id="ref-1"></a>
 [1] A. Hammoud et al., Human Language to Analog Layout Using GLayout Layout Automation Framework. [MLCAD’24.](https://dl.acm.org/doi/10.1145/3670474.3685971)
 
-
+<a id="ref-2"></a>
+[2] R. Qi, J. Luo, X. Jiang, Q. Cheng, G. Kielian, B. Laurie, D. Sylvester, M. Saligane, "CircuitsDNA: Discovering Unconventional Multi-Accuracy Arithmetic Circuits via Evolutionary Synthesis," Asia and South Pacific Design Automation Conference (ASP-DAC) 2027, accepted. [Paper (arXiv)](https://arxiv.org/abs/2609.01735).
