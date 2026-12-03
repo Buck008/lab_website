@@ -951,27 +951,27 @@
   "/images/research/tapeouts.png": {
     "width": 1800,
     "height": 947,
-    "originalBytes": 1111947,
+    "originalBytes": 897260,
     "variants": [
       {
         "src": "/optimized/research/tapeouts.png-192.webp",
         "width": 192,
-        "bytes": 17992
+        "bytes": 17558
       },
       {
         "src": "/optimized/research/tapeouts.png-480.webp",
         "width": 480,
-        "bytes": 75970
+        "bytes": 75440
       },
       {
         "src": "/optimized/research/tapeouts.png-960.webp",
         "width": 960,
-        "bytes": 253290
+        "bytes": 252472
       },
       {
         "src": "/optimized/research/tapeouts.png-1800.webp",
         "width": 1800,
-        "bytes": 709064
+        "bytes": 685432
       }
     ]
   },
