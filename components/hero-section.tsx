@@ -107,8 +107,9 @@ export function HeroSection({ content }: HeroSectionProps) {
           )
         })}
       </div>
-      {/* Keep the text side dark and readable; soften top and bottom edges. */}
-      <div aria-hidden="true" className="absolute inset-y-0 left-0 -z-10 w-full bg-gradient-to-r from-ink/90 via-ink/70 to-transparent lg:w-[70%]" />
+      {/* Keep the text readable whatever chip passes behind it: nearly solid under the
+          text column, then a quick fade so the right half stays bright. */}
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-ink/50 lg:bg-transparent lg:bg-[linear-gradient(to_right,color-mix(in_oklab,var(--ink)_88%,transparent)_0%,color-mix(in_oklab,var(--ink)_86%,transparent)_40%,color-mix(in_oklab,var(--ink)_62%,transparent)_52%,transparent_70%)]" />
       <div aria-hidden="true" className="absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-ink to-transparent" />
       <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-20 bg-gradient-to-b from-ink/80 to-transparent" />
 
@@ -127,7 +128,7 @@ export function HeroSection({ content }: HeroSectionProps) {
           ) : null}
           <Markdown
             html={html}
-            className="mt-5 max-w-xl text-lg leading-relaxed text-ink-muted"
+            className="mt-5 max-w-xl text-lg leading-relaxed text-ink-foreground/85"
           />
           <div className="mt-9 flex flex-wrap items-center gap-3">
             <Link
@@ -145,7 +146,7 @@ export function HeroSection({ content }: HeroSectionProps) {
             </Link>
             <a
               href="https://github.com/ReaLLMASIC"
-              className="inline-flex h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold text-ink-muted transition hover:text-ink-foreground"
+              className="inline-flex h-11 items-center gap-2 rounded-full px-4 text-sm font-semibold text-ink-foreground/85 transition hover:text-ink-gold"
             >
               <Github aria-hidden="true" className="size-4" />
               Open-source tools

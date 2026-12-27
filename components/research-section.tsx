@@ -126,12 +126,31 @@ export function ResearchProjects({ projects }: { projects: Projects }) {
   )
 }
 
-/** Homepage: research areas strip. */
+/** Homepage: the six research areas in one compact row; /research has the details. */
 export function ResearchAreas({ areas }: { areas: Areas }) {
   return (
     <section id="research-areas" className="scroll-mt-24" aria-labelledby="research-areas-home-title">
-      <SectionHeading id="research-areas-home-title" title="Research areas" action={{ href: "/research#tapeouts", label: "Chip tapeouts" }} />
-      <ResearchAreaGrid areas={areas} />
+      <SectionHeading id="research-areas-home-title" title="Research areas" />
+      <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        {areas.map((area) => {
+          const Icon = iconMap[area.icon as keyof typeof iconMap] ?? Cpu
+          return (
+            <li key={area.title}>
+              <Link
+                href={`/research/${slugify(area.title)}`}
+                className="group flex h-full flex-col gap-4 rounded-2xl border border-border bg-card p-5 transition duration-300 hover:border-primary/50 hover:shadow-lg hover:shadow-black/5"
+              >
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary/15 text-primary-text transition group-hover:bg-primary group-hover:text-primary-foreground">
+                  <Icon aria-hidden="true" className="size-5" />
+                </span>
+                <span className="text-[0.95rem] font-semibold leading-snug text-foreground group-hover:text-primary-text">
+                  {area.title}
+                </span>
+              </Link>
+            </li>
+          )
+        })}
+      </ul>
     </section>
   )
 }

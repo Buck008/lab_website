@@ -18,12 +18,7 @@ export default async function Home() {
         <div className="mx-auto max-w-7xl px-6 py-16 sm:py-20 lg:px-8">
           <ResearchProjects projects={content.research.data.projects} />
         </div>
-        <div className="border-y border-border bg-surface">
-          <div className="mx-auto max-w-7xl px-6 py-16 sm:py-20 lg:px-8">
-            <ResearchAreas areas={content.research.data.areas} />
-          </div>
-        </div>
-        <div className="mx-auto grid max-w-7xl gap-12 px-6 py-16 sm:py-20 lg:grid-cols-12 lg:gap-10 lg:px-8">
+        <div className="mx-auto grid max-w-7xl gap-12 px-6 pb-16 sm:pb-20 lg:grid-cols-12 lg:gap-10 lg:px-8">
           <div className="min-w-0 lg:col-span-8">
             <InTheNewsSection content={content.news} />
           </div>
@@ -31,7 +26,12 @@ export default async function Home() {
             <SiliconCards />
           </aside>
         </div>
-        <div className="pb-20">
+        <div className="border-y border-border bg-surface">
+          <div className="mx-auto max-w-7xl px-6 py-14 sm:py-16 lg:px-8">
+            <ResearchAreas areas={content.research.data.areas} />
+          </div>
+        </div>
+        <div className="mx-auto max-w-7xl px-6 py-16 sm:py-20 lg:px-8">
           <RecruitmentAnnouncement />
         </div>
       </main>
