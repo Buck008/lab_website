@@ -4,7 +4,7 @@ import { NewsList, sortNewsByDate } from "@/components/news-section"
 import type { NewsContent, SectionContent } from "@/lib/content"
 
 export function InTheNewsSection({ content }: { content: SectionContent<NewsContent> }) {
-  const recentItems = sortNewsByDate(content.data.items).slice(0, 8)
+  const recentItems = sortNewsByDate(content.data.items).slice(0, 5)
 
   return (
     <section id="in-the-news" className="min-w-0 scroll-mt-24" aria-labelledby="latest-news-title">

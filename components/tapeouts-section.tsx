@@ -60,19 +60,11 @@ export function SiliconCards() {
       </Link>
       <a
         href="https://github.com/ReaLLMASIC"
-        className="group relative flex flex-col justify-between overflow-hidden rounded-2xl bg-ink p-6 text-ink-foreground transition duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-black/10"
+        className="group flex items-center gap-3 self-start rounded-2xl border border-border bg-card px-5 py-4 font-semibold text-foreground transition duration-300 hover:border-primary/50 hover:text-primary-text hover:shadow-lg hover:shadow-black/5"
       >
-        <span className="relative">
-          <Github aria-hidden="true" className="size-7 text-ink-gold" />
-          <span className="mt-4 block font-serif text-xl font-semibold">Open-source tools</span>
-          <span className="mt-1.5 block text-sm leading-relaxed text-ink-muted">
-            Explore the chip design tools and projects we release openly on GitHub.
-          </span>
-        </span>
-        <span className="relative mt-5 inline-flex items-center gap-1 text-sm font-semibold text-ink-gold">
-          github.com/ReaLLMASIC
-          <ArrowRight aria-hidden="true" className="size-4 transition group-hover:translate-x-0.5" />
-        </span>
+        <Github aria-hidden="true" className="size-5 text-primary-text" />
+        Open-source tools
+        <ArrowRight aria-hidden="true" className="ml-auto size-4 text-primary-text transition group-hover:translate-x-0.5" />
       </a>
     </div>
   )
