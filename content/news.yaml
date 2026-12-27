@@ -3,6 +3,16 @@ title: "News & Talks"
 description: >-
   Research, awards, talks, and updates from the ReaLLMASIC Lab.
 items:
+  - slug: "nsf-supports-brain-inspired-circuits-research"
+    title: "NSF supports our lab's research on brain-inspired circuits"
+    date: "Dec 18, 2026"
+    category: "Award"
+    summary: >-
+      The National Science Foundation has awarded Brown University a grant for Network-to-Netlist (N2N), a project led by Mehdi Saligane. The ReaLLMASIC Lab will develop AI-assisted design tools that translate recurrent neural networks into circuit blueprints, making it easier to explore how those networks can run on brain-inspired chips.
+    location: "Brown University"
+    link:
+      label: "NSF Award #2616691"
+      href: "https://www.nsf.gov/awardsearch/show-award/?AWD_ID=2616691"
   - slug: "inaugural-engineering-public-health-research-award"
     title: "Mehdi Saligane and Rosa Baier receive an inaugural Engineering–Public Health research award"
     date: "Dec 15, 2026"
