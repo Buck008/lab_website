@@ -13,7 +13,7 @@ const sourceSerif = Source_Serif_4({ subsets: ["latin"], variable: "--font-sourc
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://www.saliganelab.com'
 
 const siteDescription =
-  'At the ReaLLMASIC Lab at Brown University, we advance open-source and AI-driven chip design — agentic analog layout (GLayout), efficient AI accelerators, and open EDA flows (OpenROAD, OpenFASOC).'
+  'At Prof. Mehdi Saligane’s ReaLLMASIC Lab at Brown University, we advance open-source and AI-driven chip design — agentic analog layout (GLayout), efficient AI accelerators, and open EDA flows (OpenROAD, OpenFASOC).'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
